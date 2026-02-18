@@ -5,7 +5,7 @@
   import { ocrManager, type OcrBoundingBox } from '$lib/stores/ocr.svelte';
   import { boundingBoxesArray, type Faces } from '$lib/stores/people.store';
   import { alwaysLoadOriginalFile } from '$lib/stores/preferences.store';
-  import { calculateBoundingBoxMatrix, getOcrBoundingBoxesAtSize, type Point } from '$lib/utils/ocr-utils';
+  import { calculateBoundingBoxMatrix, getOcrBoundingBoxes, type Point } from '$lib/utils/ocr-utils';
   import {
     EquirectangularAdapter,
     Viewer,
@@ -127,13 +127,15 @@
       markersPlugin.clearMarkers();
     }
 
-    const boxes = getOcrBoundingBoxesAtSize(ocrData, {
-      width: viewer.state.textureData.panoData.croppedWidth,
-      height: viewer.state.textureData.panoData.croppedHeight,
+    const boxes = getOcrBoundingBoxes(ocrData, {
+      displayWidth: viewer.state.textureData.panoData.croppedWidth,
+      displayHeight: viewer.state.textureData.panoData.croppedHeight,
+      offsetX: 0,
+      offsetY: 0,
     });
 
     for (const [index, box] of boxes.entries()) {
-      const points = box.points.map((p) => texturePointToViewerPoint(viewer, p));
+      const points = box.points.map((p: Point) => texturePointToViewerPoint(viewer, p));
       const { matrix, width, height } = calculateBoundingBoxMatrix(points);
 
       const fontSize = (1.4 * width) / box.text.length; // fits almost all strings within the box, depends on font family
@@ -143,13 +145,13 @@
       if (updateOnly) {
         markersPlugin.updateMarker({
           id: `box_${index}`,
-          polygonPixels: box.points.map((b) => [b.x, b.y]),
+          polygonPixels: box.points.map((b: Point) => [b.x, b.y]),
           tooltip: { content },
         });
       } else {
         markersPlugin.addMarker({
           id: `box_${index}`,
-          polygonPixels: box.points.map((b) => [b.x, b.y]),
+          polygonPixels: box.points.map((b: Point) => [b.x, b.y]),
           svgStyle: OCR_BOX_SVG_STYLE,
           tooltip: { content, trigger: 'click' },
         });
