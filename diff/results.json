@@ -1,0 +1,134 @@
+[
+  {
+    "name": "admin-system-settings",
+    "baseExists": false,
+    "prExists": true,
+    "diffPixels": -1,
+    "totalPixels": -1,
+    "changePercent": 100,
+    "diffImagePath": null,
+    "baseImagePath": null,
+    "prImagePath": "/home/runner/work/immich/immich/screenshots/pr/admin-system-settings.png"
+  },
+  {
+    "name": "admin-users",
+    "baseExists": false,
+    "prExists": true,
+    "diffPixels": -1,
+    "totalPixels": -1,
+    "changePercent": 100,
+    "diffImagePath": null,
+    "baseImagePath": null,
+    "prImagePath": "/home/runner/work/immich/immich/screenshots/pr/admin-users.png"
+  },
+  {
+    "name": "albums-list",
+    "baseExists": false,
+    "prExists": true,
+    "diffPixels": -1,
+    "totalPixels": -1,
+    "changePercent": 100,
+    "diffImagePath": null,
+    "baseImagePath": null,
+    "prImagePath": "/home/runner/work/immich/immich/screenshots/pr/albums-list.png"
+  },
+  {
+    "name": "archive",
+    "baseExists": false,
+    "prExists": true,
+    "diffPixels": -1,
+    "totalPixels": -1,
+    "changePercent": 100,
+    "diffImagePath": null,
+    "baseImagePath": null,
+    "prImagePath": "/home/runner/work/immich/immich/screenshots/pr/archive.png"
+  },
+  {
+    "name": "explore",
+    "baseExists": false,
+    "prExists": true,
+    "diffPixels": -1,
+    "totalPixels": -1,
+    "changePercent": 100,
+    "diffImagePath": null,
+    "baseImagePath": null,
+    "prImagePath": "/home/runner/work/immich/immich/screenshots/pr/explore.png"
+  },
+  {
+    "name": "favorites",
+    "baseExists": false,
+    "prExists": true,
+    "diffPixels": -1,
+    "totalPixels": -1,
+    "changePercent": 100,
+    "diffImagePath": null,
+    "baseImagePath": null,
+    "prImagePath": "/home/runner/work/immich/immich/screenshots/pr/favorites.png"
+  },
+  {
+    "name": "map",
+    "baseExists": false,
+    "prExists": true,
+    "diffPixels": -1,
+    "totalPixels": -1,
+    "changePercent": 100,
+    "diffImagePath": null,
+    "baseImagePath": null,
+    "prImagePath": "/home/runner/work/immich/immich/screenshots/pr/map.png"
+  },
+  {
+    "name": "people",
+    "baseExists": false,
+    "prExists": true,
+    "diffPixels": -1,
+    "totalPixels": -1,
+    "changePercent": 100,
+    "diffImagePath": null,
+    "baseImagePath": null,
+    "prImagePath": "/home/runner/work/immich/immich/screenshots/pr/people.png"
+  },
+  {
+    "name": "photos-timeline",
+    "baseExists": true,
+    "prExists": true,
+    "diffPixels": 1149491,
+    "totalPixels": 2073600,
+    "changePercent": 55.43455825617284,
+    "diffImagePath": "/home/runner/work/immich/immich/screenshots/diff/photos-timeline-diff.png",
+    "baseImagePath": "/home/runner/work/immich/immich/screenshots/base/photos-timeline.png",
+    "prImagePath": "/home/runner/work/immich/immich/screenshots/pr/photos-timeline.png"
+  },
+  {
+    "name": "sharing",
+    "baseExists": false,
+    "prExists": true,
+    "diffPixels": -1,
+    "totalPixels": -1,
+    "changePercent": 100,
+    "diffImagePath": null,
+    "baseImagePath": null,
+    "prImagePath": "/home/runner/work/immich/immich/screenshots/pr/sharing.png"
+  },
+  {
+    "name": "trash",
+    "baseExists": false,
+    "prExists": true,
+    "diffPixels": -1,
+    "totalPixels": -1,
+    "changePercent": 100,
+    "diffImagePath": null,
+    "baseImagePath": null,
+    "prImagePath": "/home/runner/work/immich/immich/screenshots/pr/trash.png"
+  },
+  {
+    "name": "user-settings",
+    "baseExists": false,
+    "prExists": true,
+    "diffPixels": -1,
+    "totalPixels": -1,
+    "changePercent": 100,
+    "diffImagePath": null,
+    "baseImagePath": null,
+    "prImagePath": "/home/runner/work/immich/immich/screenshots/pr/user-settings.png"
+  }
+]
