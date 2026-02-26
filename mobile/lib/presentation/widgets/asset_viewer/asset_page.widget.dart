@@ -335,6 +335,9 @@ class _AssetPageState extends ConsumerState<AssetPage> {
 
     return PhotoView.customChild(
       key: ValueKey(displayAsset),
+      childSize: displayAsset.width != null && displayAsset.height != null
+          ? Size(displayAsset.width!.toDouble(), displayAsset.height!.toDouble())
+          : null,
       onDragStart: _onDragStart,
       onDragUpdate: _onDragUpdate,
       onDragEnd: _onDragEnd,
