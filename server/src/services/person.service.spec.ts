@@ -205,7 +205,7 @@ describe(PersonService.name, () => {
       await expect(sut.update(auth, person.id, { birthDate: new Date('1976-06-30') })).resolves.toEqual({
         id: person.id,
         name: person.name,
-        birthDate: '1976-06-30',
+        birthDate: new Date('1976-06-30'),
         thumbnailPath: person.thumbnailPath,
         isHidden: false,
         isFavorite: false,
