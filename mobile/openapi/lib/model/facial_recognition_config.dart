@@ -27,18 +27,19 @@ class FacialRecognitionConfig {
   ///
   /// Minimum value: 0.1
   /// Maximum value: 2
-  double maxDistance;
+  num maxDistance;
 
   /// Minimum number of faces required for recognition
   ///
   /// Minimum value: 1
+  /// Maximum value: 9007199254740991
   int minFaces;
 
   /// Minimum confidence score for face detection
   ///
   /// Minimum value: 0.1
   /// Maximum value: 1
-  double minScore;
+  num minScore;
 
   /// Name of the model to use
   String modelName;
@@ -83,9 +84,9 @@ class FacialRecognitionConfig {
 
       return FacialRecognitionConfig(
         enabled: mapValueOfType<bool>(json, r'enabled')!,
-        maxDistance: (mapValueOfType<num>(json, r'maxDistance')!).toDouble(),
+        maxDistance: num.parse('${json[r'maxDistance']}'),
         minFaces: mapValueOfType<int>(json, r'minFaces')!,
-        minScore: (mapValueOfType<num>(json, r'minScore')!).toDouble(),
+        minScore: num.parse('${json[r'minScore']}'),
         modelName: mapValueOfType<String>(json, r'modelName')!,
       );
     }

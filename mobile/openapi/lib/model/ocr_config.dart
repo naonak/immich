@@ -26,19 +26,20 @@ class OcrConfig {
   /// Maximum resolution for OCR processing
   ///
   /// Minimum value: 1
+  /// Maximum value: 9007199254740991
   int maxResolution;
 
   /// Minimum confidence score for text detection
   ///
   /// Minimum value: 0.1
   /// Maximum value: 1
-  double minDetectionScore;
+  num minDetectionScore;
 
   /// Minimum confidence score for text recognition
   ///
   /// Minimum value: 0.1
   /// Maximum value: 1
-  double minRecognitionScore;
+  num minRecognitionScore;
 
   /// Name of the model to use
   String modelName;
@@ -84,8 +85,8 @@ class OcrConfig {
       return OcrConfig(
         enabled: mapValueOfType<bool>(json, r'enabled')!,
         maxResolution: mapValueOfType<int>(json, r'maxResolution')!,
-        minDetectionScore: (mapValueOfType<num>(json, r'minDetectionScore')!).toDouble(),
-        minRecognitionScore: (mapValueOfType<num>(json, r'minRecognitionScore')!).toDouble(),
+        minDetectionScore: num.parse('${json[r'minDetectionScore']}'),
+        minRecognitionScore: num.parse('${json[r'minRecognitionScore']}'),
         modelName: mapValueOfType<String>(json, r'modelName')!,
       );
     }

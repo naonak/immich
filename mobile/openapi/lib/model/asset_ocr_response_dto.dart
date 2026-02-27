@@ -31,7 +31,7 @@ class AssetOcrResponseDto {
   String assetId;
 
   /// Confidence score for text detection box
-  double boxScore;
+  num boxScore;
 
   String id;
 
@@ -39,31 +39,31 @@ class AssetOcrResponseDto {
   String text;
 
   /// Confidence score for text recognition
-  double textScore;
+  num textScore;
 
   /// Normalized x coordinate of box corner 1 (0-1)
-  double x1;
+  num x1;
 
   /// Normalized x coordinate of box corner 2 (0-1)
-  double x2;
+  num x2;
 
   /// Normalized x coordinate of box corner 3 (0-1)
-  double x3;
+  num x3;
 
   /// Normalized x coordinate of box corner 4 (0-1)
-  double x4;
+  num x4;
 
   /// Normalized y coordinate of box corner 1 (0-1)
-  double y1;
+  num y1;
 
   /// Normalized y coordinate of box corner 2 (0-1)
-  double y2;
+  num y2;
 
   /// Normalized y coordinate of box corner 3 (0-1)
-  double y3;
+  num y3;
 
   /// Normalized y coordinate of box corner 4 (0-1)
-  double y4;
+  num y4;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AssetOcrResponseDto &&
@@ -129,18 +129,18 @@ class AssetOcrResponseDto {
 
       return AssetOcrResponseDto(
         assetId: mapValueOfType<String>(json, r'assetId')!,
-        boxScore: (mapValueOfType<num>(json, r'boxScore')!).toDouble(),
+        boxScore: num.parse('${json[r'boxScore']}'),
         id: mapValueOfType<String>(json, r'id')!,
         text: mapValueOfType<String>(json, r'text')!,
-        textScore: (mapValueOfType<num>(json, r'textScore')!).toDouble(),
-        x1: (mapValueOfType<num>(json, r'x1')!).toDouble(),
-        x2: (mapValueOfType<num>(json, r'x2')!).toDouble(),
-        x3: (mapValueOfType<num>(json, r'x3')!).toDouble(),
-        x4: (mapValueOfType<num>(json, r'x4')!).toDouble(),
-        y1: (mapValueOfType<num>(json, r'y1')!).toDouble(),
-        y2: (mapValueOfType<num>(json, r'y2')!).toDouble(),
-        y3: (mapValueOfType<num>(json, r'y3')!).toDouble(),
-        y4: (mapValueOfType<num>(json, r'y4')!).toDouble(),
+        textScore: num.parse('${json[r'textScore']}'),
+        x1: num.parse('${json[r'x1']}'),
+        x2: num.parse('${json[r'x2']}'),
+        x3: num.parse('${json[r'x3']}'),
+        x4: num.parse('${json[r'x4']}'),
+        y1: num.parse('${json[r'y1']}'),
+        y2: num.parse('${json[r'y2']}'),
+        y3: num.parse('${json[r'y3']}'),
+        y4: num.parse('${json[r'y4']}'),
       );
     }
     return null;

@@ -24,7 +24,7 @@ class DuplicateDetectionConfig {
   ///
   /// Minimum value: 0.001
   /// Maximum value: 0.1
-  double maxDistance;
+  num maxDistance;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is DuplicateDetectionConfig &&
@@ -57,7 +57,7 @@ class DuplicateDetectionConfig {
 
       return DuplicateDetectionConfig(
         enabled: mapValueOfType<bool>(json, r'enabled')!,
-        maxDistance: (mapValueOfType<num>(json, r'maxDistance')!).toDouble(),
+        maxDistance: num.parse('${json[r'maxDistance']}'),
       );
     }
     return null;

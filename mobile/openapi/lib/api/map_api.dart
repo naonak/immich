@@ -134,12 +134,12 @@ class MapApi {
   ///
   /// Parameters:
   ///
-  /// * [double] lat (required):
+  /// * [num] lat (required):
   ///   Latitude (-90 to 90)
   ///
-  /// * [double] lon (required):
+  /// * [num] lon (required):
   ///   Longitude (-180 to 180)
-  Future<Response> reverseGeocodeWithHttpInfo(double lat, double lon,) async {
+  Future<Response> reverseGeocodeWithHttpInfo(num lat, num lon,) async {
     // ignore: prefer_const_declarations
     final apiPath = r'/map/reverse-geocode';
 
@@ -173,12 +173,12 @@ class MapApi {
   ///
   /// Parameters:
   ///
-  /// * [double] lat (required):
+  /// * [num] lat (required):
   ///   Latitude (-90 to 90)
   ///
-  /// * [double] lon (required):
+  /// * [num] lon (required):
   ///   Longitude (-180 to 180)
-  Future<List<MapReverseGeocodeResponseDto>?> reverseGeocode(double lat, double lon,) async {
+  Future<List<MapReverseGeocodeResponseDto>?> reverseGeocode(num lat, num lon,) async {
     final response = await reverseGeocodeWithHttpInfo(lat, lon,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));

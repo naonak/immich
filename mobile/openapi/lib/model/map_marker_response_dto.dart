@@ -21,22 +21,19 @@ class MapMarkerResponseDto {
     required this.state,
   });
 
-  /// City name
   String? city;
 
-  /// Country name
   String? country;
 
   /// Asset ID
   String id;
 
   /// Latitude
-  double lat;
+  num lat;
 
   /// Longitude
-  double lon;
+  num lon;
 
-  /// State/Province name
   String? state;
 
   @override
@@ -96,8 +93,8 @@ class MapMarkerResponseDto {
         city: mapValueOfType<String>(json, r'city'),
         country: mapValueOfType<String>(json, r'country'),
         id: mapValueOfType<String>(json, r'id')!,
-        lat: (mapValueOfType<num>(json, r'lat')!).toDouble(),
-        lon: (mapValueOfType<num>(json, r'lon')!).toDouble(),
+        lat: num.parse('${json[r'lat']}'),
+        lon: num.parse('${json[r'lon']}'),
         state: mapValueOfType<String>(json, r'state'),
       );
     }
