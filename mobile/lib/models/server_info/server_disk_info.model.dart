@@ -31,7 +31,7 @@ class ServerDiskInfo {
     : diskAvailable = dto.diskAvailable,
       diskSize = dto.diskSize,
       diskUse = dto.diskUse,
-      diskUsagePercentage = dto.diskUsagePercentage;
+      diskUsagePercentage = dto.diskUsagePercentage.toDouble();
 
   @override
   bool operator ==(Object other) {
