@@ -30,6 +30,7 @@ import { type ServerService as _ServerService } from 'src/services/server.servic
 import { type VersionService as _VersionService } from 'src/services/version.service';
 import { MaintenanceModeState } from 'src/types';
 import { getConfig } from 'src/utils/config';
+import { removeCspMetaTag } from 'src/utils/csp';
 import { createMaintenanceLoginUrl, detectPriorInstall } from 'src/utils/maintenance';
 import { getExternalDomain } from 'src/utils/misc';
 
@@ -127,12 +128,14 @@ export class MaintenanceWorkerService {
   ssr(excludePaths: string[]) {
     const { resourcePaths } = this.configRepository.getEnv();
 
-    let index = '';
+    let rawHtml = '';
     try {
-      index = readFileSync(resourcePaths.web.indexHtml).toString();
+      rawHtml = readFileSync(resourcePaths.web.indexHtml).toString();
     } catch {
       this.logger.warn(`Unable to open ${resourcePaths.web.indexHtml}, skipping SSR.`);
     }
+
+    const { csp, html: index } = removeCspMetaTag(rawHtml);
 
     return (request: Request, res: Response, next: NextFunction) => {
       if (
@@ -150,6 +153,9 @@ export class MaintenanceWorkerService {
         return res.redirect(`${maintenancePath}?${params}`);
       }
 
+      if (csp) {
+        res.header('Content-Security-Policy', csp);
+      }
       res.status(200).type('text/html').header('Cache-Control', 'no-store').send(index);
     };
   }

@@ -3,12 +3,14 @@ import { Interval } from '@nestjs/schedule';
 import { NextFunction, Request, Response } from 'express';
 import { readFileSync } from 'node:fs';
 import sanitizeHtml from 'sanitize-html';
+import { defaults } from 'src/config';
 import { ONE_HOUR } from 'src/constants';
 import { ConfigRepository } from 'src/repositories/config.repository';
 import { LoggingRepository } from 'src/repositories/logging.repository';
 import { AuthService } from 'src/services/auth.service';
 import { SharedLinkService } from 'src/services/shared-link.service';
 import { VersionService } from 'src/services/version.service';
+import { augmentCsp, removeCspMetaTag } from 'src/utils/csp';
 import { OpenGraphTags } from 'src/utils/misc';
 
 export const render = (index: string, meta: OpenGraphTags) => {
@@ -55,12 +57,25 @@ export class ApiService {
   ssr(excludePaths: string[]) {
     const { resourcePaths } = this.configRepository.getEnv();
 
-    let index = '';
+    let rawHtml = '';
     try {
-      index = readFileSync(resourcePaths.web.indexHtml).toString();
+      rawHtml = readFileSync(resourcePaths.web.indexHtml).toString();
     } catch {
       this.logger.warn(`Unable to open ${resourcePaths.web.indexHtml}, skipping SSR.`);
     }
+
+    const { csp: baseCsp, html: index } = removeCspMetaTag(rawHtml);
+
+    const connectSrcOrigins = new Set<string>(['https://pay.futo.org', 'https://static.immich.cloud']);
+    for (const url of [defaults.map.lightStyle, defaults.map.darkStyle]) {
+      try {
+        connectSrcOrigins.add(new URL(url).origin);
+      } catch {
+        this.logger.warn(`CSP: unable to parse map style URL: ${url}`);
+      }
+    }
+
+    const csp = baseCsp ? augmentCsp(baseCsp, { 'connect-src': [...connectSrcOrigins] }) : undefined;
 
     return async (request: Request, res: Response, next: NextFunction) => {
       const method = request.method.toLowerCase();
@@ -105,6 +120,9 @@ export class ApiService {
         html = render(index, meta);
       }
 
+      if (csp) {
+        res.header('Content-Security-Policy', csp);
+      }
       res.status(status).type('text/html').header('Cache-Control', 'no-store').send(html);
     };
   }
