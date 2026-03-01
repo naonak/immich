@@ -1803,7 +1803,6 @@
   "rating_clear": "Очистити рейтинг",
   "rating_count": "{count, plural, one {# зірка} few {# зірки} many {# зірок} other {# зірок}}",
   "rating_description": "Показувати рейтинг EXIF на інформаційній панелі",
-  "rating_set": "Рейтинг встановлено на {rating, plural, one {# зірку} few {# зірки} many {# зірок} other {# зірок}}",
   "reaction_options": "Параметри реакції",
   "read_changelog": "Прочитати зміни в оновленні",
   "readonly_mode_disabled": "Режим лише для читання вимкнено",
